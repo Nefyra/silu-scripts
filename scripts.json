@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "name": "nav_draw_path.js",
+      "title": "导航路径绘制",
+      "desc": "绘制导航路径（I.* 引擎 API）",
+      "entry": "nav_draw_path.js",
+      "autoload": false
+    },
+    {
+      "name": "redgate_nav.js",
+      "title": "RedGate 导航（含地图数据）",
+      "desc": "内嵌地图路点 + RenderSingleCamera VP 自算 3D→2D",
+      "entry": "redgate_nav.js",
+      "autoload": false
+    }
+  ]
+}
