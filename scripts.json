@@ -6,14 +6,16 @@
       "title": "导航路径绘制",
       "desc": "绘制导航路径（I.* 引擎 API）",
       "entry": "nav_draw_path.js",
-      "autoload": false
+      "autoload": false,
+      "sha256": "65a75d527271b0c84608ea9d42875948b3fb9dd9e93c44d88f52a191f3dd39e9"
     },
     {
       "name": "redgate_nav.js",
       "title": "RedGate 导航（含地图数据）",
       "desc": "内嵌地图路点 + RenderSingleCamera VP 自算 3D→2D",
       "entry": "redgate_nav.js",
-      "autoload": false
+      "autoload": false,
+      "sha256": "5512a3efc98135e89d96f4a0e78126f3b732fcadf898da5884f56c10a7946b9f"
     }
   ]
 }
