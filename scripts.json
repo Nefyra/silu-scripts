@@ -16,6 +16,14 @@
       "entry": "redgate_nav.js",
       "autoload": false,
       "sha256": "5512a3efc98135e89d96f4a0e78126f3b732fcadf898da5884f56c10a7946b9f"
+    },
+    {
+      "name": "field_alpha.js",
+      "title": "磁场半透明",
+      "desc": "把电磁范围 ElectromagneticRange_ 的 CanvasGroup alpha 调到 0.35（半透明）",
+      "entry": "field_alpha.js",
+      "autoload": false,
+      "sha256": "495a76b9003acf749f5ad44ffd494235c2069b9828fdc545b69f1be426fff086"
     }
   ]
 }
