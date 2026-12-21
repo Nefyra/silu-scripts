@@ -24,6 +24,14 @@
       "entry": "field_alpha.js",
       "autoload": false,
       "sha256": "495a76b9003acf749f5ad44ffd494235c2069b9828fdc545b69f1be426fff086"
+    },
+    {
+      "name": "ugc2_angle_silu.js",
+      "title": "解锁视角",
+      "desc": "解锁视角",
+      "entry": "ugc2_angle_silu.js",
+      "autoload": false,
+      "sha256": "44f24e64fbe93dd7d914ee6197ae88f2d9c14312ad47d8707efa1acd8694dac6"
     }
   ]
 }
