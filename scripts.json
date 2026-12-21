@@ -51,6 +51,14 @@
       ],
       "autoload": false,
       "sha256": "7f9e382b1c1a0bd7dc3e414135fa487a06c7830f51209d8281d0faf3de93b3ae"
+    },
+    {
+      "name": "sniper_opt.js",
+      "title": "狙击枪优化",
+      "desc": "去晃动 / 秒开镜",
+      "entry": "sniper_opt.js",
+      "autoload": false,
+      "sha256": "aeb370c74e46c11f49c98de54786bfe18631db6642ef34fce9d187358f357703"
     }
   ]
 }
