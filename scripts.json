@@ -40,6 +40,17 @@
       "entry": "auto_fish.js",
       "autoload": false,
       "sha256": "e105ced1cc880609bedf0fd4cb138239e01dc88a2bfde06e3c3b408c1902f824"
+    },
+    {
+      "name": "auto_play_card.js",
+      "title": "自动打牌",
+      "desc": "自动打牌（需在详情页填写自己的 DeepSeek API Key）",
+      "entry": "auto_play_card.js",
+      "requires": [
+        "card_tx.js"
+      ],
+      "autoload": false,
+      "sha256": "7f9e382b1c1a0bd7dc3e414135fa487a06c7830f51209d8281d0faf3de93b3ae"
     }
   ]
 }
