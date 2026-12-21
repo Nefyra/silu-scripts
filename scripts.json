@@ -32,6 +32,14 @@
       "entry": "ugc2_angle_silu.js",
       "autoload": false,
       "sha256": "44f24e64fbe93dd7d914ee6197ae88f2d9c14312ad47d8707efa1acd8694dac6"
+    },
+    {
+      "name": "auto_fish.js",
+      "title": "自动钓鱼",
+      "desc": "自动钓鱼 / 自动卸包 / 自动买鱼饵",
+      "entry": "auto_fish.js",
+      "autoload": false,
+      "sha256": "e105ced1cc880609bedf0fd4cb138239e01dc88a2bfde06e3c3b408c1902f824"
     }
   ]
 }
