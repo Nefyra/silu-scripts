@@ -1,7 +1,7 @@
 /* ============================================================================
- * 合并脚本（silu）：auto_chat.js + skip_ads.js
+ * 合并脚本（silu）：auto_chat.js + skip_ads.js + no_sniper_sway.js
  *   · 自动聊天：接入 DeepSeek，在游戏聊天里自动接话（使用前请在 CONFIG.API_KEY 填自己的 key）
- *   · 狙击枪优化：去晃动 / 秒开镜
+ *   · 狙击枪优化：秒开镜（skip_ads）+ 去晃动（no_sniper_sway）
  * 注：为安全起见，上传版已把原 auto_chat.js 里硬编码的 API_KEY 清空。
  * ============================================================================ */
 
@@ -434,7 +434,7 @@
 })();
 
 
-// ======================= 第 2 段：skip_ads.js =======================
+// ======================= 第 2 段：skip_ads.js（秒开镜） =======================
 var __res = (function () {
     try {
         var k = I.findClass('GunShotSOConfig');
@@ -504,6 +504,73 @@ var __res = (function () {
 
         if (first) return '已跳过开镜过程: ' + first + ' (已挂 onTick)';
         return '暂未找到带 ADSFOVCurve 的 GunShotSOConfig 实例，已挂 onTick 等待进入有枪场景';
+    } catch (e) { return 'ERR ' + e; }
+})();
+I.log(__res);
+
+
+// ======================= 第 3 段：no_sniper_sway.js（去晃动） =======================
+var __res = (function () {
+    try {
+        var k = I.findClass('GunMoveSwaySOConfig');
+        var offX = -1, offY = -1;
+
+        function init() {
+            if (!k) k = I.findClass('GunMoveSwaySOConfig');
+            if (!k) return false;
+            if (offX < 0) { offX = I.off(k, 'AmpX'); offY = I.off(k, 'AmpY'); }
+            return offX >= 0 && offY >= 0;
+        }
+
+        function scan() {
+            var out = [];
+            try {
+                var rk = I.findClass('UnityEngine.Resources');
+                var mi = rk ? I.method(rk, 'FindObjectsOfTypeAll', 1) : 0n;
+                if (mi) {
+                    var arr = I.call(mi, 0, [I.typeOf(k)]);
+                    if (arr) {
+                        var n = I.readI32(arr + 0x18n);
+                        for (var i = 0; i < n; i++) out.push(I.readPtr(arr + 0x20n + BigInt(i) * 8n));
+                    }
+                }
+            } catch (e) { }
+            if (!out.length) { var o = I.findObjectOfType(k); if (o) out.push(o); }
+            return out;
+        }
+
+        var objs = [];
+        if (init()) objs = scan();
+
+        function apply(objs) {
+            var log = [];
+            for (var i = 0; i < objs.length; i++) {
+                var o = objs[i];
+                log.push('#' + i + ' AmpX ' + I.readF32(o + BigInt(offX)) + '->0, AmpY ' + I.readF32(o + BigInt(offY)) + '->0');
+                I.writeF32(o + BigInt(offX), 0);
+                I.writeF32(o + BigInt(offY), 0);
+            }
+            return log.join(' | ');
+        }
+
+        var first = objs.length ? apply(objs) : '';
+
+        var tick = 0;
+        I.onTick(function () {
+            tick++;
+            if (tick % 120 !== 0) return;
+            try {
+                if (tick % 600 === 0) { if (init()) objs = scan(); }
+                for (var i = 0; i < objs.length; i++) {
+                    var o = objs[i];
+                    if (I.readF32(o + BigInt(offX)) !== 0) I.writeF32(o + BigInt(offX), 0);
+                    if (I.readF32(o + BigInt(offY)) !== 0) I.writeF32(o + BigInt(offY), 0);
+                }
+            } catch (e) { }
+        });
+
+        if (first) return '已去掉狙击枪镜头摇晃: ' + first + ' (共 ' + objs.length + ' 个配置, 已挂 onTick)';
+        return '暂未找到 GunMoveSwaySOConfig 实例，已挂 onTick 等待进入有枪场景';
     } catch (e) { return 'ERR ' + e; }
 })();
 I.log(__res);
