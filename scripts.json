@@ -58,7 +58,7 @@
       "desc": "去晃动 / 秒开镜",
       "entry": "sniper_opt.js",
       "autoload": false,
-      "sha256": "aeb370c74e46c11f49c98de54786bfe18631db6642ef34fce9d187358f357703"
+      "sha256": "cadc9ae51f909dbec69a7ea260fd707bcaaca1a20b632077a5a49e861ec17a1d"
     }
   ]
 }
